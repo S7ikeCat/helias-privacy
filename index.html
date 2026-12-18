@@ -98,6 +98,10 @@
     }
     li { margin-bottom: 6px; }
     a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
     .hidden { display: none; }
     footer {
       text-align: center;
@@ -112,7 +116,7 @@
     <header>
       <div>
         <h1>Helias</h1>
-        <div class="meta" id="subtitle">Политика конфиденциальности · Обновлено: 18.12.2026</div>
+        <div class="meta" id="subtitle">Политика конфиденциальности · Вступила в силу: 18.12.2026</div>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button id="btn-ru" class="active" type="button" onclick="setLang('ru')">RU</button>
@@ -123,82 +127,156 @@
     <main id="content-ru">
       <section>
         <h2>1. Общие сведения</h2>
-        <p>Настоящая Политика конфиденциальности описывает, как Android-приложение <strong>Helias</strong> (идентификатор пакета <code>com.s7ikecat.helias</code>, разработчик <strong>S7ikeCat</strong>) обращается с данными пользователя.</p>
-        <p>Helias — автономный будильник и календарь рабочих смен. Приложение не требует создания аккаунта и не отправляет ваши графики, будильники или напоминания на сторонние серверы.</p>
+        <p>Настоящая Политика конфиденциальности описывает, как Android-приложение <strong>Helias</strong> (идентификатор пакета <code>com.s7ikecat.helias</code>, разработчик <strong>S7ikeCat</strong>, контактный адрес: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>) обращается с данными пользователя.</p>
+        <p>Helias — автономный будильник и календарь рабочих смен. Приложение не требует регистрации или создания аккаунта и не имеет собственных серверов для сбора или хранения пользовательских расписаний.</p>
       </section>
 
       <section>
         <h2>2. Какие данные хранятся и где</h2>
-        <p>Все данные, которые вы создаёте в приложении — графики смен, отпуска и больничные, будильники, серии, напоминания, описания и выбранные настройки — хранятся <strong>локально на вашем устройстве</strong> в базе данных приложения.</p>
-        <p>Владелец устройства может самостоятельно создать резервную копию в JSON-файл через раздел «Настройки → Сохранить копию» и перенести его в выбранное место, а также использовать стандартное облачное резервное копирование Android, если оно включено в настройках системы.</p>
-      </section>
-
-      <section>
-        <h2>3. Обращения в поддержку</h2>
-        <p>Если вы нажимаете «Сообщить о проблеме», приложение формирует черновик письма на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> в вашем почтовом клиенте. В письмо подставляются версия Helias, модель устройства, версия Android, язык интерфейса и технический журнал работы будильника.</p>
-        <p>Ваши рабочие графики, будильники и тексты напоминаний в это письмо не включаются. Письмо отправляется только после того, как вы сами нажмёте кнопку отправки в почтовом приложении.</p>
-      </section>
-
-      <section>
-        <h2>4. Запрашиваемые разрешения Android</h2>
+        <p>Все данные, которые вы создаёте в приложении — графики смен, отпуска и больничные, будильники, серии, напоминания, описания, выбранные города и настройки — хранятся <strong>локально во внутренней изолированной памяти приложения</strong> на вашем устройстве (SQLite и настройки приложения).</p>
+        <p>Резервное копирование выполняется только под вашим контролем:</p>
         <ul>
-          <li><strong>Точные будильники (<code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>):</strong> необходимы для срабатывания будильников и таймера точно в заданное время.</li>
-          <li><strong>Полноэкранные уведомления (<code>USE_FULL_SCREEN_INTENT</code>):</strong> позволяют показать экран звонка поверх заблокированного экрана телефона.</li>
-          <li><strong>Поверх других приложений (<code>SYSTEM_ALERT_WINDOW</code>):</strong> используется для отображения компактной плашки звонка при разблокированном экране, не прерывая текущее действие.</li>
-          <li><strong>Уведомления, вибрация и запуск после перезагрузки (<code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> обеспечивают звук, вибрацию и автоматическое восстановление будильников после перезагрузки или смены часового пояса.</li>
-          <li><strong>Исключение из оптимизации батареи (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> помогает системе не отключать срабатывание будильников в фоне на устройствах с агрессивным энергосбережением.</li>
+          <li><strong>Ручная копия:</strong> вы можете самостоятельно экспортировать JSON-файл через «Настройки → Сохранить копию» и сохранить его в выбранное вами место.</li>
+          <li><strong>Системный автобэкап Android:</strong> если в настройках вашего телефона включено стандартное резервное копирование Android, операционная система может сохранять базу расписаний и настройки приложения в ваш личный аккаунт Google для переноса на новое устройство. Разработчик не имеет доступа к этим копиям.</li>
         </ul>
       </section>
 
       <section>
-        <h2>5. Реклама и сторонние сервисы</h2>
-        <p>В базовой сборке без рекламного модуля приложение не передаёт данные третьим лицам и не использует стороннюю аналитику. При подключении рекламной сети в будущих версиях эта страница и раздел «Безопасность данных» в Google Play будут обновлены заранее.</p>
+        <h2>3. Работа с файлами, датчиками и буфером обмена</h2>
+        <ul>
+          <li><strong>Файлы и мелодии:</strong> приложение не запрашивает доступ ко всем файлам или медиатеке устройства. Доступ к выбранному аудиофайлу мелодии или JSON-файлу резервной копии предоставляется системой Android (Storage Access Framework) только для конкретного файла, выбранного вами вручную.</li>
+          <li><strong>Датчик движения (акселерометр):</strong> используется исключительно локально в момент звонка будильника для функции выключения или откладывания встряской. Показания датчика никуда не записываются и не передаются.</li>
+          <li><strong>Проверка активного разговора:</strong> в момент срабатывания будильника приложение локально проверяет системный режим звука (<code>AudioManager</code>), чтобы смягчить громкость звонка во время телефонного или голосового вызова. Доступ к микрофону, звонкам или списку контактов не запрашивается и не используется.</li>
+          <li><strong>Буфер обмена:</strong> приложение записывает текст в буфер обмена только по вашему явному нажатию (например, при копировании описания напоминания или адреса почты) и никогда не считывает содержимое вашего буфера обмена.</li>
+        </ul>
       </section>
 
       <section>
-        <h2>6. Контакты</h2>
-        <p>По любым вопросам о конфиденциальности и работе приложения пишите на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
+        <h2>4. Обращения в поддержку</h2>
+        <p>Если вы нажимаете «Сообщить о проблеме», приложение открывает черновик письма на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> в вашем почтовом клиенте. В текст письма подставляются версия Helias, модель телефона, версия Android, язык интерфейса и технический журнал срабатываний будильника.</p>
+        <p>Ваши рабочие графики, список будильников и тексты напоминаний в письмо не включаются. Данные отправляются только в том случае, если вы сами нажмёте кнопку отправки в почтовом приложении, и используются исключительно для диагностики проблемы и ответа вам.</p>
+      </section>
+
+      <section>
+        <h2>5. Запрашиваемые разрешения Android</h2>
+        <ul>
+          <li><strong>Точные будильники (<code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code>):</strong> необходимы для срабатывания будильников и таймера строго в назначенную минуту.</li>
+          <li><strong>Полноэкранные уведомления (<code>USE_FULL_SCREEN_INTENT</code>):</strong> позволяют открыть экран выключения будильника поверх заблокированного экрана.</li>
+          <li><strong>Поверх других приложений (<code>SYSTEM_ALERT_WINDOW</code>):</strong> используется для показа компактной плашки звонка, когда экран телефона разблокирован.</li>
+          <li><strong>Фоновый звук, уведомления и перезагрузка (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> обеспечивают воспроизведение мелодии и вибрации при выключенном экране и автоматическое восстановление расписания звонков после перезагрузки устройства или смены часового пояса.</li>
+          <li><strong>Исключение из оптимизации батареи (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> предотвращает блокировку будильников фоновыми ограничениями энергосбережения прошивки.</li>
+          <li><strong>Доступ в интернет (<code>INTERNET</code>):</strong> предусмотрен в манифесте для технических функций платформы и будущей работы рекламного модуля; в сборке без рекламного SDK приложение не передаёт пользовательские данные по сети.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Хранение и удаление данных</h2>
+        <p>Данные в приложении хранятся на вашем устройстве до тех пор, пока вы сами их не измените или не удалите. Вы можете полностью удалить все данные в любой момент:</p>
+        <ul>
+          <li>удалив отдельные графики, будильники или напоминания внутри приложения;</li>
+          <li>очистив хранилище приложения в системных настройках Android («Настройки → Приложения → Helias → Память → Очистить данные») или удалив приложение с телефона;</li>
+          <li>удалив созданные вами JSON-файлы резервных копий и (при использовании системного автобэкапа) резервную копию устройства в настройках аккаунта Google.</li>
+        </ul>
+        <p>Если вы ранее обращались на электронную почту поддержки и хотите удалить переписку и присланный технический журнал, напишите на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> — запрос будет выполнен в течение 30 дней.</p>
+      </section>
+
+      <section>
+        <h2>7. Реклама и сторонние сервисы</h2>
+        <p>В базовой сборке без рекламного модуля приложение не содержит сторонних аналитических или рекламных SDK и не передаёт данные третьим лицам. Перед выпуском обновления со встроенной рекламой настоящая Политика конфиденциальности и раздел «Безопасность данных» (Data Safety) в Google Play будут дополнены сведениями о рекламном партнёре и обрабатываемых технических идентификаторах.</p>
+      </section>
+
+      <section>
+        <h2>8. Конфиденциальность детей</h2>
+        <p>Helias — утилита общего назначения, не предназначенная для детей младше 13 лет (или соответствующего минимального возраста цифрового согласия в вашей стране). Разработчик сознательно не собирает персональные данные детей. Если вы полагаете, что ребёнок отправил персональные данные по электронной почте поддержки, свяжитесь с разработчиком для их незамедлительного удаления.</p>
+      </section>
+
+      <section>
+        <h2>9. Безопасность и работа будильников</h2>
+        <p>Локальные данные защищены стандартными механизмами изоляции приложений ОС Android. Обратите внимание: своевременное срабатывание будильников зависит от выданных системных разрешений и настроек энергосбережения конкретного производителя смартфона; приложение предоставляется по принципу «как есть» (as is), поэтому для критически важных событий рекомендуется проверять актуальность разрешений на вашем устройстве.</p>
+      </section>
+
+      <section>
+        <h2>10. Изменения политики и контакты</h2>
+        <p>Разработчик может обновлять настоящую Политику при изменении функциональности приложения или требований законодательства. Актуальная версия всегда доступна по постоянному адресу этой страницы с указанием даты обновления.</p>
+        <p>По всем вопросам конфиденциальности обращайтесь: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
       </section>
     </main>
 
     <main id="content-en" class="hidden">
       <section>
         <h2>1. Overview</h2>
-        <p>This Privacy Policy explains how the Android app <strong>Helias</strong> (package ID <code>com.s7ikecat.helias</code>, developed by <strong>S7ikeCat</strong>) handles user data.</p>
-        <p>Helias is an offline-first shift-work alarm clock and calendar. The app does not require an account and does not upload your schedules, alarms, or reminders to developer servers.</p>
+        <p>This Privacy Policy describes how the Android application <strong>Helias</strong> (package ID <code>com.s7ikecat.helias</code>, developed by <strong>S7ikeCat</strong>, contact: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>) handles user data.</p>
+        <p>Helias is an offline-first shift-work alarm clock and calendar. The app does not require registration or an account and operates no developer servers for collecting or storing user schedules.</p>
       </section>
 
       <section>
-        <h2>2. Data Storage</h2>
-        <p>All data you create in Helias — work schedules, vacations and sick-leave pauses, alarms, series, reminders, descriptions, and app preferences — is stored <strong>locally on your device</strong> in the app's private storage.</p>
-        <p>You may export a JSON backup file via “Settings → Save backup” and store it wherever you choose, or rely on standard Android system backup if enabled on your device.</p>
-      </section>
-
-      <section>
-        <h2>3. Bug Reports &amp; Support</h2>
-        <p>When you tap “Report a problem”, Helias opens a draft email to <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> in your email app. The draft includes the app version, device model, Android version, interface language, and the technical alarm activity log.</p>
-        <p>Your personal schedules, alarms, and reminder contents are not included. Nothing is sent automatically until you choose to send the email yourself.</p>
-      </section>
-
-      <section>
-        <h2>4. Android Permissions</h2>
+        <h2>2. Data Storage &amp; Backups</h2>
+        <p>All content you create in Helias — work schedules, vacation and sick-leave pauses, alarms, alarm series, reminders, descriptions, world clock cities, and settings — is stored <strong>locally in the app's private sandboxed storage</strong> on your device.</p>
+        <p>Backups occur only under your control:</p>
         <ul>
-          <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>):</strong> required to ring alarms and timers at the exact scheduled minute.</li>
-          <li><strong>Full-Screen Intent (<code>USE_FULL_SCREEN_INTENT</code>):</strong> displays the alarm ring screen over the lock screen when an alarm fires.</li>
-          <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> shows a compact alarm banner while the device is unlocked.</li>
-          <li><strong>Notifications, Vibration &amp; Boot Recovery (<code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> play alarm sound and vibration reliably and reschedule alarms after device reboot or timezone changes.</li>
-          <li><strong>Battery Optimization Exemption (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> prevents the OS from delaying or killing scheduled alarms on devices with strict power saving.</li>
+          <li><strong>Manual export:</strong> you may export a JSON backup file via “Settings → Save backup” and store it wherever you choose.</li>
+          <li><strong>Android Auto Backup:</strong> if standard Android system backup is enabled on your phone, the OS may back up the app database and preferences to your personal Google account for device transfer. The developer has no access to these backups.</li>
         </ul>
       </section>
 
       <section>
-        <h2>5. Advertising &amp; Third-Party SDKs</h2>
-        <p>Without an advertising SDK integrated, the app does not share data with third parties or use third-party analytics. If an advertising network is added in a future release, this Privacy Policy and the Google Play Data Safety section will be updated beforehand.</p>
+        <h2>3. Files, Sensors &amp; Clipboard</h2>
+        <ul>
+          <li><strong>Files &amp; ringtones:</strong> Helias does not request broad storage or media library permissions. Access to a custom alarm audio file or a JSON backup file is granted strictly for the single file you pick via the Android system file picker (Storage Access Framework).</li>
+          <li><strong>Motion sensor (accelerometer):</strong> used locally only while an alarm is actively ringing to support shake-to-dismiss or shake-to-snooze. Sensor readings are never recorded or transmitted.</li>
+          <li><strong>Active call check:</strong> when an alarm triggers, the app checks the local system audio mode (<code>AudioManager</code>) solely to soften alarm volume during an active phone or voice call. Helias never requests or accesses microphone, phone state, call logs, or contacts.</li>
+          <li><strong>Clipboard:</strong> the app writes to the clipboard only upon your explicit action (such as copying a reminder description or support email) and never reads your clipboard contents.</li>
+        </ul>
       </section>
 
       <section>
-        <h2>6. Contact</h2>
-        <p>For any privacy questions or requests, please contact <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
+        <h2>4. Bug Reports &amp; Support</h2>
+        <p>When you tap “Report a problem”, Helias opens a pre-filled draft email to <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> in your email client containing the Helias version, device model, Android version, interface language, and the technical alarm activity log.</p>
+        <p>Your personal schedules, alarm lists, and reminder texts are excluded. Nothing is transmitted automatically unless you press Send in your email app, and any information you send is used solely to troubleshoot your issue and reply to you.</p>
+      </section>
+
+      <section>
+        <h2>5. Android Permissions</h2>
+        <ul>
+          <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code>):</strong> required to trigger shift alarms, custom alarms, and timers at the exact scheduled minute.</li>
+          <li><strong>Full-Screen Intent (<code>USE_FULL_SCREEN_INTENT</code>):</strong> displays the alarm ring screen over the lock screen when the phone is locked.</li>
+          <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> shows a compact alarm banner when an alarm fires while the device is unlocked.</li>
+          <li><strong>Foreground Audio, Notifications &amp; Boot Recovery (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> play alarm audio and vibration reliably with the screen off and automatically reschedule alarms after a reboot or timezone change.</li>
+          <li><strong>Battery Optimization Exemption (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> prevents aggressive OEM power-saving restrictions from suppressing scheduled alarms.</li>
+          <li><strong>Internet (<code>INTERNET</code>):</strong> declared in the manifest for platform functionality and future ad module support; in builds without an advertising SDK, the app sends no user data over the network.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Data Retention &amp; Deletion</h2>
+        <p>Your data remains on your device until you modify or delete it. You can delete all data at any time by:</p>
+        <ul>
+          <li>deleting individual schedules, alarms, or reminders inside the app;</li>
+          <li>clearing the app's storage in Android Settings (“Settings → Apps → Helias → Storage → Clear data”) or uninstalling Helias;</li>
+          <li>deleting any manual JSON backup files you saved and (if Android system backup is enabled) managing device backups in your Google Account settings.</li>
+        </ul>
+        <p>If you contacted support via email and want your email thread and attached technical log deleted, send a request to <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> and it will be deleted within 30 days.</p>
+      </section>
+
+      <section>
+        <h2>7. Advertising &amp; Third-Party Services</h2>
+        <p>In builds without an advertising module, Helias includes no third-party analytics or ad SDKs and shares no data with third parties. Before any update containing in-app advertising is released, this Privacy Policy and the Google Play Data Safety section will be updated to disclose the advertising partner and any technical identifiers processed.</p>
+      </section>
+
+      <section>
+        <h2>8. Children's Privacy</h2>
+        <p>Helias is a general-audience utility and is not directed at children under 13 (or the applicable age of digital consent in your jurisdiction). The developer does not knowingly collect personal information from children. If you believe a child has sent personal information via support email, please contact us so it can be promptly deleted.</p>
+      </section>
+
+      <section>
+        <h2>9. Security &amp; Alarm Reliability</h2>
+        <p>Local data is protected by standard Android application sandboxing. Please note that timely alarm delivery depends on granted OS permissions and device-specific battery management settings; the app is provided on an “as is” basis, so please verify that required permissions remain enabled for critical alarms.</p>
+      </section>
+
+      <section>
+        <h2>10. Policy Updates &amp; Contact</h2>
+        <p>This Privacy Policy may be updated when app features or legal requirements change. The latest version is always published at this URL with an updated effective date.</p>
+        <p>For any privacy questions, please contact: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
       </section>
     </main>
 
@@ -214,8 +292,8 @@
       document.getElementById('btn-ru').classList.toggle('active', isRu);
       document.getElementById('btn-en').classList.toggle('active', !isRu);
       document.getElementById('subtitle').textContent = isRu
-        ? 'Политика конфиденциальности · Обновлено: 18.12.2026'
-        : 'Privacy Policy · Updated: 2026-12-18';
+        ? 'Политика конфиденциальности · Вступила в силу: 18.12.2026'
+        : 'Privacy Policy · Effective date: 2026-12-18';
     }
     if ((navigator.language || '').toLowerCase().indexOf('ru') === -1) {
       setLang('en');
