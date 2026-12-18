@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helias — Политика конфиденциальности / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #15141a;
+      --surface: #1f1d26;
+      --text: #f3eff5;
+      --muted: #b0a9bc;
+      --accent: #f08a4b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f4f0;
+        --surface: #ffffff;
+        --text: #1c1a22;
+        --muted: #5d5768;
+        --accent: #d96b27;
+        --border: rgba(0, 0, 0, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Helias</h1>
+        <div class="meta" id="subtitle">Политика конфиденциальности · Обновлено: 18.12.2026</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-ru" class="active" type="button" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <main id="content-ru">
+      <section>
+        <h2>1. Общие сведения</h2>
+        <p>Настоящая Политика конфиденциальности описывает, как Android-приложение <strong>Helias</strong> (идентификатор пакета <code>com.s7ikecat.helias</code>, разработчик <strong>S7ikeCat</strong>) обращается с данными пользователя.</p>
+        <p>Helias — автономный будильник и календарь рабочих смен. Приложение не требует создания аккаунта и не отправляет ваши графики, будильники или напоминания на сторонние серверы.</p>
+      </section>
+
+      <section>
+        <h2>2. Какие данные хранятся и где</h2>
+        <p>Все данные, которые вы создаёте в приложении — графики смен, отпуска и больничные, будильники, серии, напоминания, описания и выбранные настройки — хранятся <strong>локально на вашем устройстве</strong> в базе данных приложения.</p>
+        <p>Владелец устройства может самостоятельно создать резервную копию в JSON-файл через раздел «Настройки → Сохранить копию» и перенести его в выбранное место, а также использовать стандартное облачное резервное копирование Android, если оно включено в настройках системы.</p>
+      </section>
+
+      <section>
+        <h2>3. Обращения в поддержку</h2>
+        <p>Если вы нажимаете «Сообщить о проблеме», приложение формирует черновик письма на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> в вашем почтовом клиенте. В письмо подставляются версия Helias, модель устройства, версия Android, язык интерфейса и технический журнал работы будильника.</p>
+        <p>Ваши рабочие графики, будильники и тексты напоминаний в это письмо не включаются. Письмо отправляется только после того, как вы сами нажмёте кнопку отправки в почтовом приложении.</p>
+      </section>
+
+      <section>
+        <h2>4. Запрашиваемые разрешения Android</h2>
+        <ul>
+          <li><strong>Точные будильники (<code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>):</strong> необходимы для срабатывания будильников и таймера точно в заданное время.</li>
+          <li><strong>Полноэкранные уведомления (<code>USE_FULL_SCREEN_INTENT</code>):</strong> позволяют показать экран звонка поверх заблокированного экрана телефона.</li>
+          <li><strong>Поверх других приложений (<code>SYSTEM_ALERT_WINDOW</code>):</strong> используется для отображения компактной плашки звонка при разблокированном экране, не прерывая текущее действие.</li>
+          <li><strong>Уведомления, вибрация и запуск после перезагрузки (<code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> обеспечивают звук, вибрацию и автоматическое восстановление будильников после перезагрузки или смены часового пояса.</li>
+          <li><strong>Исключение из оптимизации батареи (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> помогает системе не отключать срабатывание будильников в фоне на устройствах с агрессивным энергосбережением.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Реклама и сторонние сервисы</h2>
+        <p>В базовой сборке без рекламного модуля приложение не передаёт данные третьим лицам и не использует стороннюю аналитику. При подключении рекламной сети в будущих версиях эта страница и раздел «Безопасность данных» в Google Play будут обновлены заранее.</p>
+      </section>
+
+      <section>
+        <h2>6. Контакты</h2>
+        <p>По любым вопросам о конфиденциальности и работе приложения пишите на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <main id="content-en" class="hidden">
+      <section>
+        <h2>1. Overview</h2>
+        <p>This Privacy Policy explains how the Android app <strong>Helias</strong> (package ID <code>com.s7ikecat.helias</code>, developed by <strong>S7ikeCat</strong>) handles user data.</p>
+        <p>Helias is an offline-first shift-work alarm clock and calendar. The app does not require an account and does not upload your schedules, alarms, or reminders to developer servers.</p>
+      </section>
+
+      <section>
+        <h2>2. Data Storage</h2>
+        <p>All data you create in Helias — work schedules, vacations and sick-leave pauses, alarms, series, reminders, descriptions, and app preferences — is stored <strong>locally on your device</strong> in the app's private storage.</p>
+        <p>You may export a JSON backup file via “Settings → Save backup” and store it wherever you choose, or rely on standard Android system backup if enabled on your device.</p>
+      </section>
+
+      <section>
+        <h2>3. Bug Reports &amp; Support</h2>
+        <p>When you tap “Report a problem”, Helias opens a draft email to <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> in your email app. The draft includes the app version, device model, Android version, interface language, and the technical alarm activity log.</p>
+        <p>Your personal schedules, alarms, and reminder contents are not included. Nothing is sent automatically until you choose to send the email yourself.</p>
+      </section>
+
+      <section>
+        <h2>4. Android Permissions</h2>
+        <ul>
+          <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>):</strong> required to ring alarms and timers at the exact scheduled minute.</li>
+          <li><strong>Full-Screen Intent (<code>USE_FULL_SCREEN_INTENT</code>):</strong> displays the alarm ring screen over the lock screen when an alarm fires.</li>
+          <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> shows a compact alarm banner while the device is unlocked.</li>
+          <li><strong>Notifications, Vibration &amp; Boot Recovery (<code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> play alarm sound and vibration reliably and reschedule alarms after device reboot or timezone changes.</li>
+          <li><strong>Battery Optimization Exemption (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> prevents the OS from delaying or killing scheduled alarms on devices with strict power saving.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Advertising &amp; Third-Party SDKs</h2>
+        <p>Without an advertising SDK integrated, the app does not share data with third parties or use third-party analytics. If an advertising network is added in a future release, this Privacy Policy and the Google Play Data Safety section will be updated beforehand.</p>
+      </section>
+
+      <section>
+        <h2>6. Contact</h2>
+        <p>For any privacy questions or requests, please contact <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>© 2026 S7ikeCat · Helias</footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isRu = lang === 'ru';
+      document.documentElement.lang = lang;
+      document.getElementById('content-ru').classList.toggle('hidden', !isRu);
+      document.getElementById('content-en').classList.toggle('hidden', isRu);
+      document.getElementById('btn-ru').classList.toggle('active', isRu);
+      document.getElementById('btn-en').classList.toggle('active', !isRu);
+      document.getElementById('subtitle').textContent = isRu
+        ? 'Политика конфиденциальности · Обновлено: 18.12.2026'
+        : 'Privacy Policy · Updated: 2026-12-18';
+    }
+    if ((navigator.language || '').toLowerCase().indexOf('ru') === -1) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
