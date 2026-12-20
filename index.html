@@ -103,6 +103,40 @@
       font-size: 0.92em;
     }
     .hidden { display: none; }
+    section h3 {
+      margin: 14px 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .doc-divider {
+      margin: 34px 0 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .doc-divider h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+    .toc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .toc a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -116,7 +150,7 @@
     <header>
       <div>
         <h1>Helias</h1>
-        <div class="meta" id="subtitle">Политика конфиденциальности · Вступила в силу: 18.12.2026</div>
+        <div class="meta" id="subtitle">Политика конфиденциальности · Вступила в силу: 20.12.2026</div>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button id="btn-ru" class="active" type="button" onclick="setLang('ru')">RU</button>
@@ -165,7 +199,7 @@
           <li><strong>Поверх других приложений (<code>SYSTEM_ALERT_WINDOW</code>):</strong> используется для показа компактной плашки звонка, когда экран телефона разблокирован.</li>
           <li><strong>Фоновый звук, уведомления и перезагрузка (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> обеспечивают воспроизведение мелодии и вибрации при выключенном экране и автоматическое восстановление расписания звонков после перезагрузки устройства или смены часового пояса.</li>
           <li><strong>Исключение из оптимизации батареи (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> предотвращает блокировку будильников фоновыми ограничениями энергосбережения прошивки.</li>
-          <li><strong>Доступ в интернет (<code>INTERNET</code>):</strong> предусмотрен в манифесте для технических функций платформы и будущей работы рекламного модуля; в сборке без рекламного SDK приложение не передаёт пользовательские данные по сети.</li>
+          <li><strong>Доступ в интернет (<code>INTERNET</code>):</strong> используется для активации и периодической проверки лицензионного ключа (при его использовании), а также для работы рекламного модуля при наличии такового. При проверке ключа на сервер активации передаются только сам ключ и необратимый SHA-256 хэш идентификатора устройства — личные графики, будильники и напоминания по сети не отправляются.</li>
         </ul>
       </section>
 
@@ -199,6 +233,65 @@
         <h2>10. Изменения политики и контакты</h2>
         <p>Разработчик может обновлять настоящую Политику при изменении функциональности приложения или требований законодательства. Актуальная версия всегда доступна по постоянному адресу этой страницы с указанием даты обновления.</p>
         <p>По всем вопросам конфиденциальности обращайтесь: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
+      </section>
+
+      <div class="doc-divider" id="offer-ru">
+        <h1>Публичная оферта и условия использования лицензии</h1>
+        <div class="meta">Лицензия «Helias без рекламы» · Исполнитель: S7ikeCat (плательщик НПД) · devs7ikecat@gmail.com</div>
+      </div>
+
+      <section>
+        <h2>1. Предмет соглашения</h2>
+        <p>1.1. Исполнитель предоставляет Пользователю простую (неисключительную) лицензию на дополнительную функцию приложения <strong>Helias</strong> (<code>com.s7ikecat.helias</code>) — отключение рекламного баннера в интерфейсе приложения (далее — «Лицензия»).</p>
+        <p>1.2. Оплата производится единоразово. Лицензия не является подпиской, повторные и автоматические списания не выполняются.</p>
+        <p>1.3. Подтверждение согласия с настоящей Офертой и оплата Лицензии означают полное принятие (акцепт) настоящих условий (ст. 437–438 ГК РФ).</p>
+      </section>
+
+      <section>
+        <h2>2. Предоставление Лицензии и момент исполнения обязательств</h2>
+        <p>2.1. После подтверждения оплаты платёжным сервисом Лицензия автоматически активируется для устройства Пользователя и закрепляется за указанными контактными данными (email и/или привязанный аккаунт Telegram) для возможности восстановления доступа.</p>
+        <p>2.2. Обязательства Исполнителя считаются исполненными в полном объёме в момент, когда сервер подтвердил оплату и закрепил Лицензию за устройством или контактными данными Пользователя (открыл доступ к отключению рекламы).</p>
+      </section>
+
+      <section>
+        <h2>3. Одно устройство и перенос лицензии</h2>
+        <p>3.1. Одна Лицензия закрепляется за одним устройством.</p>
+        <p>3.2. При переносе Лицензии на новый телефон на предыдущем устройстве снова начинает показываться реклама. Для использования Helias без рекламы на нескольких устройствах одновременно требуется отдельная Лицензия для каждого из них.</p>
+      </section>
+
+      <section>
+        <h2>4. Восстановление доступа</h2>
+        <p>4.1. Пользователь самостоятельно восстанавливает Лицензию через привязанный аккаунт Telegram (быстрый перенос в одно подтверждение) либо через подтверждение электронной почты одноразовым кодом.</p>
+        <p>4.2. Пользователь сам отвечает за сохранность доступа к своему аккаунту Telegram и своей электронной почте.</p>
+      </section>
+
+      <section>
+        <h2>5. Возврат денежных средств и чарджбэк</h2>
+        <p>5.1. После того как оплата подтверждена и Лицензия закреплена за устройством или контактом Пользователя (отключение рекламы активировано), возврат денежных средств по субъективным причинам (например: «передумал», «не пригодилось», «ожидал другого», «удалил приложение», «сменил телефон», «ошибся при выборе», «купил по ошибке», «пропала необходимость» и т.п.) не производится.</p>
+        <p>5.2. Исключение составляет технический сбой на стороне Исполнителя, при котором оплата подтверждена, но Лицензия не выдана или отключение рекламы не активировалось. В этом случае Пользователь пишет на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> с номером заказа или чека — Исполнитель устранит сбой либо вернёт оплаченную сумму тем же способом (с формированием чека возврата по 422-ФЗ).</p>
+        <p>5.3. Запрещается обходить порядок обращения к Исполнителю и необоснованно оспаривать платёж через банк или платёжную систему (чарджбэк) после того, как Лицензия была успешно закреплена за устройством или контактом Пользователя. При любом возврате или принудительном отзыве платежа Лицензия автоматически аннулируется, а рекламный баннер возвращается.</p>
+      </section>
+
+      <section>
+        <h2>6. Запрещённые действия и блокировка</h2>
+        <p>6.1. Запрещается передавать, перепродавать или публиковать Лицензию третьим лицам, пытаться обойти проверку лицензии, вмешиваться в работу сервера активации или выполнять автоматизированный перебор.</p>
+        <p>6.2. При выявлении нарушений Исполнитель вправе приостановить или отозвать Лицензию с сохранением журнала операций для разбора спорных ситуаций.</p>
+      </section>
+
+      <section>
+        <h2>7. Работа приложения и ограничение ответственности</h2>
+        <p>7.1. Приложение предоставляется в текущем виде — без гарантии отсутствия ошибок и полной совместимости со всеми моделями и прошивками устройств.</p>
+        <p>7.2. Основные функции приложения (будильники, графики смен, напоминания, таймер, секундомер) работают без интернета. Подключение к сети нужно только для активации, переноса и редкой фоновой проверки уже купленной Лицензии. При отсутствии связи активная Лицензия продолжает действовать без рекламы.</p>
+        <p>7.3. Helias является вспомогательным инструментом. Исполнитель не несёт ответственности за несрабатывание будильника, таймера или уведомления, а также за любые вызванные этим последствия (опоздание на работу или встречу, пропущенные события, упущенную выгоду и иные косвенные убытки), в том числе если сбой связан с отсутствием системных разрешений, настройками энергосбережения, режимом «Не беспокоить», выключенной громкостью, разряженной батареей, обновлениями ОС или прошивкой производителя телефона.</p>
+        <p>7.4. Исполнитель также не отвечает за временные сбои на стороне интернет-провайдера, платёжного сервиса, почтовых сервисов или Telegram.</p>
+        <p>7.5. Если вы столкнулись с ошибкой или не сработавшим будильником — отправьте отчёт через «Настройки → Сообщить о проблеме», приложив журнал работы и описание ситуации: это поможет быстрее разобраться и исправить ошибку.</p>
+      </section>
+
+      <section>
+        <h2>8. Споры и сроки рассмотрения</h2>
+        <p>8.1. Перед обращением в сторонние инстанции Пользователь направляет претензию на <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> с номером заказа/чека и описанием проблемы.</p>
+        <p>8.2. Срок рассмотрения общих обращений — до 15 календарных дней. Требования о возврате при подтверждённом техническом сбое рассматриваются в сроки, предусмотренные законодательством РФ.</p>
+        <p>8.3. Исполнитель вправе обновлять настоящую Оферту; изменения не ухудшают условия для уже оплаченных Лицензий.</p>
       </section>
     </main>
 
@@ -243,7 +336,7 @@
           <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> shows a compact alarm banner when an alarm fires while the device is unlocked.</li>
           <li><strong>Foreground Audio, Notifications &amp; Boot Recovery (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> play alarm audio and vibration reliably with the screen off and automatically reschedule alarms after a reboot or timezone change.</li>
           <li><strong>Battery Optimization Exemption (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> prevents aggressive OEM power-saving restrictions from suppressing scheduled alarms.</li>
-          <li><strong>Internet (<code>INTERNET</code>):</strong> declared in the manifest for platform functionality and future ad module support; in builds without an advertising SDK, the app sends no user data over the network.</li>
+          <li><strong>Internet (<code>INTERNET</code>):</strong> used for license key activation and periodic verification (when a key is entered), as well as for an advertising module when present. License verification sends only the key itself and a one-way SHA-256 hash of the device identifier — personal schedules, alarms, and reminders are never transmitted.</li>
         </ul>
       </section>
 
@@ -278,6 +371,65 @@
         <p>This Privacy Policy may be updated when app features or legal requirements change. The latest version is always published at this URL with an updated effective date.</p>
         <p>For any privacy questions, please contact: <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a>.</p>
       </section>
+
+      <div class="doc-divider" id="offer-en">
+        <h1>Public Offer &amp; License Terms</h1>
+        <div class="meta">“Ad-Free Helias” License · Developer: S7ikeCat · devs7ikecat@gmail.com</div>
+      </div>
+
+      <section>
+        <h2>1. Subject</h2>
+        <p>1.1. The developer grants the user a simple (non-exclusive) license to remove the advertising banner inside <strong>Helias</strong> (<code>com.s7ikecat.helias</code>) (the “License”).</p>
+        <p>1.2. Payment is one-time. This is not a subscription, and no recurring or automatic charges apply.</p>
+        <p>1.3. Confirming acceptance of this Offer and completing payment constitutes full acceptance of these terms.</p>
+      </section>
+
+      <section>
+        <h2>2. Fulfillment</h2>
+        <p>2.1. After payment confirmation by the payment provider, the License is automatically activated for the user's device and linked to the provided contact details (email and/or linked Telegram account) for restoration.</p>
+        <p>2.2. Obligations are considered fully fulfilled once the server confirms payment and binds the License to the user's device or contact details (enabling ad-free mode).</p>
+      </section>
+
+      <section>
+        <h2>3. One Device &amp; Transfer</h2>
+        <p>3.1. Each License is bound to one device.</p>
+        <p>3.2. When transferring the License to a new phone, ads return on the previous device. A separate License is required for each device used simultaneously without ads.</p>
+      </section>
+
+      <section>
+        <h2>4. Restoring Access</h2>
+        <p>4.1. Users restore access via a linked Telegram account (one-tap confirmation) or via a one-time email verification code.</p>
+        <p>4.2. Users are responsible for maintaining access to their Telegram account and email inbox.</p>
+      </section>
+
+      <section>
+        <h2>5. Refunds &amp; Chargebacks</h2>
+        <p>5.1. Once payment is confirmed and the License is bound to a device or contact (ad-free mode activated), refunds for subjective reasons (e.g. changed mind, no longer needed, expected something else, uninstalled the app, switched phones, wrong choice, bought by mistake, etc.) are not provided.</p>
+        <p>5.2. The exception is a technical failure on our side where payment is confirmed but the License is not issued or ad-free mode fails to activate. Email <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> with your order or receipt number — we will resolve the issue or issue a refund via the same payment method.</p>
+        <p>5.3. Bypassing support and filing an unjustified bank or payment-provider dispute (chargeback) after the License has been successfully bound is prohibited. Any refund or payment reversal automatically revokes the License and restores ads.</p>
+      </section>
+
+      <section>
+        <h2>6. Prohibited Actions &amp; Revocation</h2>
+        <p>6.1. Sharing, reselling, or publishing a License, bypassing verification, tampering with the activation server, or automated brute-forcing are prohibited.</p>
+        <p>6.2. In case of violations, the developer may suspend or revoke the License while retaining event logs for dispute resolution.</p>
+      </section>
+
+      <section>
+        <h2>7. App Operation &amp; Limitation of Liability</h2>
+        <p>7.1. The app is provided in its current form, without guarantee of being error-free or compatible with every device model and firmware.</p>
+        <p>7.2. Core features (alarms, shift schedules, reminders, timer, stopwatch) work offline. Internet access is needed only for activation, transfer, and occasional background License checks. An active License stays ad-free while offline.</p>
+        <p>7.3. Helias is an assistive tool. The developer is not liable for missed alarms, timers, or notifications or any resulting consequences (being late, missed events, lost income, or other indirect losses), including those caused by missing permissions, battery optimization, Do Not Disturb, muted volume, drained battery, OS updates, or device firmware.</p>
+        <p>7.4. The developer is not responsible for temporary outages of internet providers, payment services, email services, or Telegram.</p>
+        <p>7.5. If you encounter a bug or missed alarm, please send a report via “Settings → Report a problem” with the activity log and description.</p>
+      </section>
+
+      <section>
+        <h2>8. Disputes &amp; Timelines</h2>
+        <p>8.1. Before escalating elsewhere, please send any claim to <a href="mailto:devs7ikecat@gmail.com">devs7ikecat@gmail.com</a> with your order/receipt number and description.</p>
+        <p>8.2. General inquiries are reviewed within 15 calendar days. Technical-failure refund claims are reviewed within the timeframes required by applicable law.</p>
+        <p>8.3. The developer may update this Offer; updates do not worsen terms for already paid Licenses.</p>
+      </section>
     </main>
 
     <footer>© 2026 S7ikeCat · Helias</footer>
@@ -292,8 +444,8 @@
       document.getElementById('btn-ru').classList.toggle('active', isRu);
       document.getElementById('btn-en').classList.toggle('active', !isRu);
       document.getElementById('subtitle').textContent = isRu
-        ? 'Политика конфиденциальности · Вступила в силу: 18.12.2026'
-        : 'Privacy Policy · Effective date: 2026-12-18';
+        ? 'Политика конфиденциальности · Вступила в силу: 20.12.2026'
+        : 'Privacy Policy · Effective date: 2026-12-20';
     }
     if ((navigator.language || '').toLowerCase().indexOf('ru') === -1) {
       setLang('en');
